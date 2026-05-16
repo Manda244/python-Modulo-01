@@ -7,7 +7,7 @@
 #   By: marasolo <marasolo@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/05/13 15:40:29 by marasolo            #+#    #+#            #
-#   Updated: 2026/05/14 19:30:06 by marasolo           ###   ########.fr      #
+#   Updated: 2026/05/16 10:17:59 by marasolo           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -29,12 +29,12 @@ class Plant:
 
         def display(self) -> None:
             print(f"Stats: {self.grow_count} grow, "
-                  f"{self.age_count} age, {self.show_count} show")
+            f"{self.age_count} age, {self.show_count} show")
 
     def __init__(self, name: str, height: float, age: int) -> None:
         self.name = name
-        self.height = height
-        self.age = age
+        self._height = height
+        self._age = age
         self.stat = Plant.Stat()
 
     @staticmethod
@@ -46,16 +46,16 @@ class Plant:
         return cls("Unknown plant", 0.0, 0)
 
     def grow(self) -> None:
-        self.height = round(self.height + 1.0, 1)
+        self._height = round(self._height + 1.0, 1)
         self.stat.re_grow()
 
-    def age_plant(self) -> None:
-        self.age += 1
+    def age(self) -> None:
+        self._age += 1
         self.stat.re_age()
 
     def show(self) -> None:
         self.stat.re_show()
-        print(f"{self.name}: {self.height}cm, {self.age} days old")
+        print(f"{self.name}: {self._height}cm, {self._age} days old")
 
     def display_stat(self) -> None:
         self.stat.display()
@@ -83,7 +83,7 @@ class Flower(Plant):
             print(f" {self.name} has not bloomed yet")
 
     def grow(self) -> None:
-        self.height += 8.0
+        self._height += 8.0
         self.get_stats().re_grow()
 
 
@@ -109,7 +109,7 @@ class Tree(Plant):
     def produce_shade(self) -> None:
         self.tree_stat.re_shade()
         print(f"Tree {self.name} now produces a shade of "
-              f"{self.height}cm long and {self.diameter}cm wide.")
+              f"{self._height}cm long and {self.diameter}cm wide.")
 
     def show(self) -> None:
         super().show()
@@ -131,16 +131,16 @@ class Seed(Flower):
         print(f"Seeds: {self.seed_count}")
 
     def grow(self) -> None:
-        self.height += 30.0
+        self._height += 30.0
         self.get_stats().re_grow()
 
-    def age_plant(self) -> None:
-        self.age += 20
+    def age(self) -> None:
+        self._age += 20
         self.get_stats().re_age()
 
     def set_seeds(self, count: int) -> None:
         self.seed_count = count
-
+        
 
 if __name__ == "__main__":
     print("=== Garden statistics ===")
@@ -149,7 +149,7 @@ if __name__ == "__main__":
     print(f"Is 400 days more than a year? -> "
           f"{Plant.is_older_than_a_year(400)}")
 
-    print("\n")
+    print()
 
     print("=== Flower")
     rose = Flower("Rose", 15.0, 10, "red")
@@ -163,7 +163,7 @@ if __name__ == "__main__":
     print(f"[statistics for {rose.name}]")
     rose.display_stat()
 
-    print("\n")
+    print()
 
     print("=== Tree")
     oak = Tree("Oak", 200.0, 365, 5.0)
@@ -175,7 +175,7 @@ if __name__ == "__main__":
     print(f"[statistics for {oak.name}]")
     oak.display_stat()
 
-    print("\n")
+    print()
 
     print("=== Seed")
     sunflower = Seed("Sunflower", 80.0, 45, "yellow")
@@ -184,14 +184,14 @@ if __name__ == "__main__":
     sunflower.display_stat()
     print(f"[make {sunflower.name} grow, age and bloom]")
     sunflower.grow()
-    sunflower.age_plant()
+    sunflower.age()
     sunflower.bloom()
     sunflower.set_seeds(42)
     sunflower.show()
     print(f"[statistics for {sunflower.name}]")
     sunflower.display_stat()
 
-    print("\n")
+    print()
 
     print("=== Anonymous")
     anon = Plant.Created_Anonymous()

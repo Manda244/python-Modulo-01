@@ -7,7 +7,7 @@
 #   By: marasolo <marasolo@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/05/12 17:41:09 by marasolo            #+#    #+#            #
-#   Updated: 2026/05/14 19:29:33 by marasolo           ###   ########.fr      #
+#   Updated: 2026/05/16 10:16:07 by marasolo           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -15,17 +15,17 @@
 class Plant:
     def __init__(self, name: str, height: float, age: int) -> None:
         self.name = name
-        self.height = height
-        self.age = age
+        self._height = height
+        self._age = age
 
     def grow(self) -> None:
-        self.height = round(self.height + 2.1, 1)
+        self._height = round(self._height + 2.1, 1)
 
-    def age_plant(self) -> None:
-        self.age += 1
+    def age(self) -> None:
+        self._age += 1
 
     def show(self) -> None:
-        print(f"{self.name}: {self.height}cm, {self.age} days old")
+        print(f"{self.name}: {self._height}cm, {self._age} days old")
 
 
 class Flower(Plant):
@@ -55,7 +55,7 @@ class Tree(Plant):
 
     def produce_shade(self) -> None:
         print(f"Tree {self.name} now produces a shade of "
-              f"{self.height}cm long and {self.diameter}cm wide.")
+              f"{self._height}cm long and {self.diameter}cm wide.")
 
     def show(self) -> None:
         super().show()
@@ -73,8 +73,8 @@ class Vegetable(Plant):
         super().grow()
         self.value += 1
 
-    def age_plant(self) -> None:
-        super().age_plant()
+    def age(self) -> None:
+        super().age()
 
     def show(self) -> None:
         super().show()
@@ -92,7 +92,7 @@ if __name__ == "__main__":
     rose.bloom()
     rose.show()
 
-    print("\n")
+    print()
 
     print("=== Tree")
     oak = Tree("Oak", 200.0, 365, 5.0)
@@ -100,7 +100,7 @@ if __name__ == "__main__":
     print("[asking the oak to produce shade]")
     oak.produce_shade()
 
-    print("\n")
+    print()
 
     print("=== Vegetable")
     tomato = Vegetable("Tomato", 5.0, 10, "April")
@@ -108,5 +108,5 @@ if __name__ == "__main__":
     print("[make tomato grow and age for 20 days]")
     for i in range(20):
         tomato.grow()
-        tomato.age_plant()
+        tomato.age()
     tomato.show()

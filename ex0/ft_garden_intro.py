@@ -16,7 +16,7 @@ def ft_garden_intro() -> None:
     print("Plant: Rose")
     print("Height: 25cm")
     print("Age: 30 days")
-    print("\n")
+    print()
     print("=== End of Program ===")
 
 

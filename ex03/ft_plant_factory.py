@@ -7,21 +7,21 @@
 #   By: marasolo <marasolo@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/05/06 07:02:59 by marasolo            #+#    #+#            #
-#   Updated: 2026/05/14 17:50:39 by marasolo           ###   ########.fr      #
+#   Updated: 2026/05/16 09:57:45 by marasolo           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
 class Plant:
     def __init__(self, name: str, height: float, age: int) -> None:
         self.name = name
-        self.height = height
-        self.age = age
+        self._height = height
+        self._age = age
 
     def show(self) -> None:
-        print(f"Created: {self.name}: {self.height}cm, {self.age} days old")
+        print(f"Created: {self.name}: {self._height}cm, {self._age} days old")
 
     def grow(self) -> None:
-        self.height = round(self.height + 1.0, 1)
+        self._height = round(self._height + 1.0, 1)
 
 
 if __name__ == "__main__":

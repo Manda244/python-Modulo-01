@@ -7,7 +7,7 @@
 #   By: marasolo <marasolo@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/05/09 13:10:48 by marasolo            #+#    #+#            #
-#   Updated: 2026/05/14 19:37:00 by marasolo           ###   ########.fr      #
+#   Updated: 2026/05/16 10:01:43 by marasolo           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -15,16 +15,16 @@
 class Plant:
     def __init__(self, name: str, height: float, age: int) -> None:
         self.name = name
-        self.height = 0.0
-        self.age = 0
+        self._height = 0.0
+        self._age = 0
 
         if (height >= 0):
-            self.height = height
+            self._height = height
         elif (height < 0):
             print(f"{self.name}: Error, height can't be negative")
 
         if (age >= 0):
-            self.age = age
+            self._age = age
         elif (age < 0):
             print(f"{self.name}:  Error, age can't be negative")
 
@@ -32,28 +32,28 @@ class Plant:
 
     def set_height(self, height: float) -> None:
         if (height >= 0):
-            self.height = height
-            print(f"Height updated: {round(self.height)}cm")
+            self._height = height
+            print(f"Height updated: {round(self._height)}cm")
         elif (height < 0):
             print(f"{self.name}: Error, height can't be negative")
             print("Height update rejected")
 
     def set_age(self, age: int) -> None:
         if (age >= 0):
-            self.age = age
-            print(f"Age updated: {self.age} days")
+            self._age = age
+            print(f"Age updated: {self._age} days")
         elif (age < 0):
             print(f"{self.name}:  Error, age can't be negative")
             print("Age update rejected")
 
     def get_height(self) -> float:
-        return self.height
+        return self._height
 
     def get_age(self) -> int:
-        return self.age
+        return self._age
 
     def show(self) -> str:
-        return f"{self.name}: {self.height}cm, {self.age} days old"
+        return f"{self.name}: {self._height}cm, {self._age} days old"
 
 
 if __name__ == "__main__":
