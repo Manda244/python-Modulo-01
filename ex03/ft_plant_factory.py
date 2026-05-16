@@ -7,7 +7,7 @@
 #   By: marasolo <marasolo@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/05/06 07:02:59 by marasolo            #+#    #+#            #
-#   Updated: 2026/05/16 09:57:45 by marasolo           ###   ########.fr      #
+#   Updated: 2026/05/16 10:34:33 by marasolo           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -18,10 +18,13 @@ class Plant:
         self._age = age
 
     def show(self) -> None:
-        print(f"Created: {self.name}: {self._height}cm, {self._age} days old")
+        print(f"{self.name}: {self._height}cm, {self._age} days old")
 
     def grow(self) -> None:
         self._height = round(self._height + 1.0, 1)
+    
+    def age(self) -> None:
+        self._age += 1
 
 
 if __name__ == "__main__":
@@ -35,4 +38,5 @@ if __name__ == "__main__":
     print("=== Plant Factory Output ===")
 
     for p in plants:
+        print("Created: ", end="")
         p.show()
