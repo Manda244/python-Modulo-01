@@ -7,7 +7,7 @@
 #   By: marasolo <marasolo@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/05/13 15:40:29 by marasolo            #+#    #+#            #
-#   Updated: 2026/05/16 11:10:27 by marasolo           ###   ########.fr      #
+#   Updated: 2026/05/18 19:56:16 by marasolo           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -174,7 +174,7 @@ if __name__ == "__main__":
     oak.show()
     print(f"[statistics for {oak.name}]")
     oak.display_stat()
-    print(f"[asking the {oak.name} to produce shade]")
+    print(f"[asking the oak to produce shade]")
     oak.produce_shade()
     print(f"[statistics for {oak.name}]")
     oak.display_stat()
@@ -184,9 +184,7 @@ if __name__ == "__main__":
     print("=== Seed")
     sunflower = Seed("Sunflower", 80.0, 45, "yellow")
     sunflower.show()
-    print(f"[statistics for {sunflower.name}]")
-    sunflower.display_stat()
-    print(f"[make {sunflower.name} grow, age and bloom]")
+    print(f"[make sunflower grow, age and bloom]")
     sunflower.grow()
     sunflower.age()
     sunflower.bloom()

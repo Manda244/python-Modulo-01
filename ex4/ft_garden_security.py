@@ -7,7 +7,7 @@
 #   By: marasolo <marasolo@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/05/09 13:10:48 by marasolo            #+#    #+#            #
-#   Updated: 2026/05/16 10:01:43 by marasolo           ###   ########.fr      #
+#   Updated: 2026/05/18 20:53:10 by marasolo           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -53,7 +53,7 @@ class Plant:
         return self._age
 
     def show(self) -> str:
-        return f"{self.name}: {self._height}cm, {self._age} days old"
+        print(f"{self.name}: {self._height}cm, {self._age} days old")
 
 
 if __name__ == "__main__":

@@ -7,15 +7,15 @@
 #   By: marasolo <marasolo@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/05/01 08:42:08 by marasolo            #+#    #+#            #
-#   Updated: 2026/05/16 09:55:36 by marasolo           ###   ########.fr      #
+#   Updated: 2026/05/18 20:48:31 by marasolo           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
 class Plant:
     def __init__(self, name: str, height: int, age: int) -> None:
         self.name = name
-        self._height = height
-        self._age = age
+        self.height = height
+        self.age = age
 
     def show(self) -> None:
         print(f"{self.name}: {self._height}cm, {self._age} days old")

@@ -7,7 +7,7 @@
 #   By: marasolo <marasolo@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/05/12 17:41:09 by marasolo            #+#    #+#            #
-#   Updated: 2026/05/16 10:47:26 by marasolo           ###   ########.fr      #
+#   Updated: 2026/05/18 21:06:22 by marasolo           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -49,9 +49,9 @@ class Flower(Plant):
 
 class Tree(Plant):
     def __init__(self, name: str, height: float,
-                 age: int, diameter: float) -> None:
+                 age: int, trunk_diameter: float) -> None:
         super().__init__(name, height, age)
-        self.trunk_diameter = diameter
+        self.trunk_diameter = trunk_diameter
 
     def produce_shade(self) -> None:
         print(f"Tree {self.name} now produces a shade of "

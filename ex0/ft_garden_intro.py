@@ -7,15 +7,18 @@
 #   By: marasolo <marasolo@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/21 22:44:56 by marasolo            #+#    #+#            #
-#   Updated: 2026/05/06 08:36:27 by marasolo           ###   ########.fr      #
+#   Updated: 2026/05/18 20:16:37 by marasolo           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
 def ft_garden_intro() -> None:
     print("=== Welcome to My Garden ===")
-    print("Plant: Rose")
-    print("Height: 25cm")
-    print("Age: 30 days")
+    name = "Rose"
+    height = 25
+    age = 30
+    print(f"Plant: {name}")
+    print(f"Height: {height}cm")
+    print(f"Age: {age} days")
     print()
     print("=== End of Program ===")
 

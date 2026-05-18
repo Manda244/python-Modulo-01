@@ -7,29 +7,29 @@
 #   By: marasolo <marasolo@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/05/01 09:11:26 by marasolo            #+#    #+#            #
-#   Updated: 2026/05/16 10:14:29 by marasolo           ###   ########.fr      #
+#   Updated: 2026/05/18 20:51:24 by marasolo           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
 class Plant:
     def __init__(self, name: str, height: float, age: int) -> None:
         self.name = name
-        self._height = height
-        self._age = age
+        self.height = height
+        self.age_ = age
 
     def show(self) -> None:
-        print(f"{self.name}: {self._height}cm, {self._age} days old")
+        print(f"{self.name}: {self.height}cm, {self.age_} days old")
 
     def grow(self) -> None:
-        self._height = round(self._height + 0.8, 1)
+        self.height = round(self.height + 0.8, 1)
 
     def age(self) -> None:
-        self._age += 1
+        self.age_ += 1
 
 
 if __name__ == "__main__":
     p = Plant("Rose", 25.0, 30)
-    init_height = p._height
+    init_height = p.height
     print("=== Garden Plant Growth ===")
     p.show()
     for i in range(1, 8):
@@ -37,4 +37,4 @@ if __name__ == "__main__":
         p.grow()
         p.age()
         p.show()
-    print(f"Growth this week: {round(p._height - init_height, 1)}cm")
+    print(f"Growth this week: {round(p.height - init_height, 1)}cm")
