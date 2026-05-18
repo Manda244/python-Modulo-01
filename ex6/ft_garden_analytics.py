@@ -7,7 +7,7 @@
 #   By: marasolo <marasolo@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/05/13 15:40:29 by marasolo            #+#    #+#            #
-#   Updated: 2026/05/16 10:17:59 by marasolo           ###   ########.fr      #
+#   Updated: 2026/05/16 11:10:27 by marasolo           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -88,7 +88,7 @@ class Flower(Plant):
 
 
 class Tree(Plant):
-    class Tree_shade(Plant.Stat):
+    class Tree_Stat(Plant.Stat):
         def __init__(self) -> None:
             super().__init__()
             self.shade_count = 0
@@ -101,23 +101,22 @@ class Tree(Plant):
             print(f" {self.shade_count} shade")
 
     def __init__(self, name: str, height: float,
-                 age: int, diameter: float) -> None:
+                 age: int, trunk_diameter: float) -> None:
         super().__init__(name, height, age)
-        self.diameter = diameter
-        self.tree_stat = Tree.Tree_shade()
+        self.trunk_diameter = trunk_diameter
+        self.stat = Tree.Tree_Stat()
 
     def produce_shade(self) -> None:
-        self.tree_stat.re_shade()
+        self.stat.re_shade()
         print(f"Tree {self.name} now produces a shade of "
-              f"{self._height}cm long and {self.diameter}cm wide.")
+              f"{self._height}cm long and {self.trunk_diameter}cm wide.")
 
     def show(self) -> None:
         super().show()
-        self.tree_stat.re_show()
-        print(f" Trunk diameter: {self.diameter}")
+        print(f" Trunk diameter: {self.trunk_diameter}cm")
 
     def display_stat(self) -> None:
-        self.tree_stat.display()
+        self.stat.display()
 
 
 class Seed(Flower):
@@ -140,6 +139,11 @@ class Seed(Flower):
 
     def set_seeds(self, count: int) -> None:
         self.seed_count = count
+
+
+def display_stats(plant: Plant) -> None:
+    plant.display_stat()
+
         
 
 if __name__ == "__main__":
@@ -196,5 +200,5 @@ if __name__ == "__main__":
     print("=== Anonymous")
     anon = Plant.Created_Anonymous()
     anon.show()
-    print("[statistics for Unknown plant")
+    print("[statistics for Unknown plant]")
     anon.display_stat()

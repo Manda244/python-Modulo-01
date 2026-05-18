@@ -7,7 +7,7 @@
 #   By: marasolo <marasolo@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/05/12 17:41:09 by marasolo            #+#    #+#            #
-#   Updated: 2026/05/16 10:16:07 by marasolo           ###   ########.fr      #
+#   Updated: 2026/05/16 10:47:26 by marasolo           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -51,35 +51,35 @@ class Tree(Plant):
     def __init__(self, name: str, height: float,
                  age: int, diameter: float) -> None:
         super().__init__(name, height, age)
-        self.diameter = diameter
+        self.trunk_diameter = diameter
 
     def produce_shade(self) -> None:
         print(f"Tree {self.name} now produces a shade of "
-              f"{self._height}cm long and {self.diameter}cm wide.")
+              f"{self._height}cm long and {self.trunk_diameter}cm wide.")
 
     def show(self) -> None:
         super().show()
-        print(f" Trunk diameter: {self.diameter}cm")
+        print(f" Trunk diameter: {self.trunk_diameter}cm")
 
 
 class Vegetable(Plant):
     def __init__(self, name: str, height: float,
                  age: int, season: str) -> None:
         super().__init__(name, height, age)
-        self.season = season
-        self.value = 0
+        self.harvest_season = season
+        self.nutritional_value = 0
 
     def grow(self) -> None:
         super().grow()
-        self.value += 1
+        self.nutritional_value += 1
 
     def age(self) -> None:
         super().age()
 
     def show(self) -> None:
         super().show()
-        print(f" Harvest season: {self.season}")
-        print(f" Nutritional value: {self.value}")
+        print(f" Harvest season: {self.harvest_season}")
+        print(f" Nutritional value: {self.nutritional_value}")
 
 
 if __name__ == "__main__":
