@@ -7,7 +7,7 @@
 #   By: marasolo <marasolo@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/05/06 07:02:59 by marasolo            #+#    #+#            #
-#   Updated: 2026/05/18 20:52:16 by marasolo           ###   ########.fr      #
+#   Updated: 2026/05/18 21:27:32 by marasolo           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -22,7 +22,7 @@ class Plant:
 
     def grow(self) -> None:
         self.height = round(self.height + 1.0, 1)
-    
+
     def age(self) -> None:
         self.age_ += 1
 

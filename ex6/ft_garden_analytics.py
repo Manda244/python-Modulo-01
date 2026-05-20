@@ -7,7 +7,7 @@
 #   By: marasolo <marasolo@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/05/13 15:40:29 by marasolo            #+#    #+#            #
-#   Updated: 2026/05/18 19:56:16 by marasolo           ###   ########.fr      #
+#   Updated: 2026/05/18 21:31:31 by marasolo           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -29,7 +29,7 @@ class Plant:
 
         def display(self) -> None:
             print(f"Stats: {self.grow_count} grow, "
-            f"{self.age_count} age, {self.show_count} show")
+                  f"{self.age_count} age, {self.show_count} show")
 
     def __init__(self, name: str, height: float, age: int) -> None:
         self.name = name
@@ -104,10 +104,10 @@ class Tree(Plant):
                  age: int, trunk_diameter: float) -> None:
         super().__init__(name, height, age)
         self.trunk_diameter = trunk_diameter
-        self.stat = Tree.Tree_Stat()
+        self.stats = Tree.Tree_Stat()
 
     def produce_shade(self) -> None:
-        self.stat.re_shade()
+        self.stats.re_shade()
         print(f"Tree {self.name} now produces a shade of "
               f"{self._height}cm long and {self.trunk_diameter}cm wide.")
 
@@ -116,7 +116,7 @@ class Tree(Plant):
         print(f" Trunk diameter: {self.trunk_diameter}cm")
 
     def display_stat(self) -> None:
-        self.stat.display()
+        self.stats.display()
 
 
 class Seed(Flower):
@@ -144,7 +144,6 @@ class Seed(Flower):
 def display_stats(plant: Plant) -> None:
     plant.display_stat()
 
-        
 
 if __name__ == "__main__":
     print("=== Garden statistics ===")
@@ -174,7 +173,7 @@ if __name__ == "__main__":
     oak.show()
     print(f"[statistics for {oak.name}]")
     oak.display_stat()
-    print(f"[asking the oak to produce shade]")
+    print("[asking the oak to produce shade]")
     oak.produce_shade()
     print(f"[statistics for {oak.name}]")
     oak.display_stat()
@@ -184,7 +183,7 @@ if __name__ == "__main__":
     print("=== Seed")
     sunflower = Seed("Sunflower", 80.0, 45, "yellow")
     sunflower.show()
-    print(f"[make sunflower grow, age and bloom]")
+    print("[make sunflower grow, age and bloom]")
     sunflower.grow()
     sunflower.age()
     sunflower.bloom()

@@ -7,7 +7,7 @@
 #   By: marasolo <marasolo@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/05/09 13:10:48 by marasolo            #+#    #+#            #
-#   Updated: 2026/05/18 20:53:10 by marasolo           ###   ########.fr      #
+#   Updated: 2026/05/18 21:39:48 by marasolo           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -28,7 +28,8 @@ class Plant:
         elif (age < 0):
             print(f"{self.name}:  Error, age can't be negative")
 
-        print(f"Plant created: {self.show()}")
+        print(f"Plant created: ", end="")
+        self.show()
 
     def set_height(self, height: float) -> None:
         if (height >= 0):
@@ -52,7 +53,7 @@ class Plant:
     def get_age(self) -> int:
         return self._age
 
-    def show(self) -> str:
+    def show(self) -> None:
         print(f"{self.name}: {self._height}cm, {self._age} days old")
 
 
@@ -67,4 +68,5 @@ if __name__ == "__main__":
     rose.set_height(-5)
     rose.set_age(-3)
     print()
-    print(f"Current state: {rose.show()}")
+    print(f"Current state: ", end="")
+    rose.show()
